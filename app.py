@@ -144,8 +144,8 @@ with tab1:
     total_customers = master_df['CustomerID'].nunique()
 
     c1, c2, c3, c4 = st.columns(4)
-    kpi_card(c1, "💰", "Total Revenue", f"${total_revenue:,.0f}")
-    kpi_card(c2, "📈", "Avg. 12-Month LTV", f"${avg_ltv:,.0f}", "Repeat customers only")
+    kpi_card(c1, "💰", "Total Revenue", f"£{total_revenue:,.0f}")
+    kpi_card(c2, "📈", "Avg. 12-Month LTV", f"£{avg_ltv:,.0f}", "Repeat customers only")
     kpi_card(c3, "⚠️", "Predicted Churn Rate", f"{churn_rate:.1%}", "Probability ≥ 50%")
     kpi_card(c4, "👥", "Total Customers", f"{total_customers:,}")
 
@@ -171,7 +171,7 @@ with tab1:
             yaxis=dict(autorange='reversed'), xaxis=dict(dtick=1),
             margin=dict(l=10, r=10, t=10, b=10),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 
 # ------------------------------------------
@@ -214,9 +214,9 @@ with tab2:
             fig_ltv = px.bar(seg_ltv, x='Segment', y='LTV_12m', color='Segment',
                               color_discrete_map=SEGMENT_COLORS, text_auto='.2s',
                               title="Avg. Predicted 12-Month LTV by Segment")
-            fig_ltv.update_traces(texttemplate='$%{text}', textposition='outside')
-            fig_ltv.update_layout(template=CHART_TEMPLATE, showlegend=False, yaxis_title="Avg. LTV ($)")
-            st.plotly_chart(fig_ltv, use_container_width=True)
+            fig_ltv.update_traces(texttemplate='£%{text}', textposition='outside')
+            fig_ltv.update_layout(template=CHART_TEMPLATE, showlegend=False, yaxis_title="Avg. LTV (£)")
+            st.plotly_chart(fig_ltv, width="stretch")
 
     with col2:
         with st.container(border=True):
@@ -227,7 +227,7 @@ with tab2:
             fig_churn.update_traces(textposition='outside')
             fig_churn.update_layout(template=CHART_TEMPLATE, showlegend=False,
                                      yaxis_title="Avg. Churn Probability", yaxis_tickformat='.0%')
-            st.plotly_chart(fig_churn, use_container_width=True)
+            st.plotly_chart(fig_churn, width="stretch")
 
     st.write("")
     with st.container(border=True):
@@ -238,13 +238,13 @@ with tab2:
             'Monetary': 'Total Spend', 'churn_probability': 'Churn Risk', 'LTV_12m': '12-Month LTV'
         })
         styled = display_df.style.format({
-            'Total Spend': '${:,.2f}',
+            'Total Spend': '£{:,.2f}',
             'Churn Risk': '{:.1%}',
-            '12-Month LTV': lambda x: f"${x:,.0f}" if pd.notna(x) else "—",
+            '12-Month LTV': lambda x: f"£{x:,.0f}" if pd.notna(x) else "—",
             'Recency (days)': '{:,.0f}',
             'Frequency (orders)': '{:,.0f}',
         }).bar(subset=['Churn Risk'], color='#FCA5A5', vmin=0, vmax=1)
-        st.dataframe(styled, use_container_width=True, hide_index=True)
+        st.dataframe(styled, width="stretch", hide_index=True)
 
         st.download_button("⬇️ Download filtered customer list (CSV)",
                             filtered.to_csv(index=False).encode('utf-8'),
@@ -272,7 +272,7 @@ with tab3:
                 ("12349", "New / One-time"), ("12350", "Hibernating")]
     ex_cols = st.columns(4)
     for col, (eid, label) in zip(ex_cols, examples):
-        col.button(f"{eid} · {label}", on_click=_set_example, args=(eid,), use_container_width=True)
+        col.button(f"{eid} · {label}", on_click=_set_example, args=(eid,), width="stretch")
 
     customer_id_input = st.session_state.customer_search
 
@@ -308,7 +308,7 @@ with tab3:
                 if pd.isna(row['LTV_12m']):
                     kpi_card(c3, "💰", "Predicted 12-Month LTV", "N/A", "One-time buyer")
                 else:
-                    kpi_card(c3, "💰", "Predicted 12-Month LTV", f"${row['LTV_12m']:,.0f}")
+                    kpi_card(c3, "💰", "Predicted 12-Month LTV", f"£{row['LTV_12m']:,.0f}")
 
             st.write("")
             with st.container(border=True):
