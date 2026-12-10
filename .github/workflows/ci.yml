@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install pinned dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Install the retention package
+        run: pip install -e .
+
+      - name: Lint
+        run: ruff check .
+
+      # Data tests use small made-up data; the app smoke tests use the committed
+      # data/processed files. The raw Excel file is never needed here.
+      - name: Test
+        run: pytest -q

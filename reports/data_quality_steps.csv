@@ -1,0 +1,7 @@
+step,rows_removed,rows_left,customers_lost,customers_left,revenue_removed,net_revenue_left
+Loaded (all sheets),0,1067371,0,5942,0.0,19287250.57
+Remove sheet overlap,22523,1044848,0,5942,377488.45,18909762.12
+Drop lines with no customer ID,235287,809561,0,5942,2566093.08,16343669.04
+Remove confirmed errors,20,809541,0,5942,0.0,16343669.04
+Remove non-product codes,3670,805871,66,5876,-29292.29,16372961.33
+Drop zero-price lines,60,805811,1,5875,0.0,16372961.33

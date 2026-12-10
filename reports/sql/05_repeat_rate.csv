@@ -1,0 +1,4 @@
+within_days,eligible_customers,repeat_customers,repeat_rate
+30,4305,700,0.162602
+60,4305,1332,0.309408
+90,4305,1756,0.407898

@@ -1,0 +1,16 @@
+feature,pr_auc_drop,pr_auc_drop_std
+recency_gap_ratio,0.094739,0.002598
+orders_recent,0.066919,0.005061
+orders_previous,0.031154,0.006048
+median_gap_days,0.022303,0.005371
+recency_days,0.017362,0.004191
+net_spend,0.013949,0.004761
+products,0.011433,0.002957
+spend_previous,0.009429,0.003940
+is_single_order,0.002080,0.001010
+spend_recent,0.001867,0.001201
+orders,0.000098,0.002827
+is_uk,-0.000082,0.000116
+is_bulk_buyer,-0.000104,0.000047
+return_rate,-0.000319,0.000994
+avg_order_value,-0.000711,0.002020

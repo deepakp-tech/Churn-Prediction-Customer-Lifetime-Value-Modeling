@@ -1,5 +1,7 @@
 # Data
 
+> **Rebuild in progress.** The raw file is now UCI *Online Retail II* (`data/raw/online_retail_II.xlsx`, two sheets, December 2009 to December 2011). It is cleaned by `python -m retention.pipeline`, which writes `data/clean/` and reports every step in `docs/DATA_QUALITY.md`. The rest of this file describes the original notebooks, now in `notebooks/archive/`.
+
 This directory does not contain the raw dataset itself — it is excluded from
 version control via `.gitignore` (see [Reproducing the Data](#reproducing-the-data)
 below). This file documents where the data comes from and what happens to it
@@ -31,7 +33,7 @@ Each row represents one line item on an invoice, with the core fields being:
 
 ## Cleaning Pipeline (Phase 1)
 
-The raw file is processed in `notebooks/01_data_cleaning_eda.ipynb`, which produces
+The raw file is processed in `notebooks/archive/01_data_cleaning_eda.ipynb`, which produces
 the cleaned transaction table used by every downstream phase. The key steps
 implemented there:
 
@@ -88,5 +90,5 @@ segmentation is not a valid direct input to the BG/NBD model.
 
 1. Download the Online Retail dataset from Kaggle/UCI.
 2. Place the file in `data/raw/`.
-3. Run `notebooks/01_data_cleaning_eda.ipynb` top-to-bottom to regenerate the
+3. Run `notebooks/archive/01_data_cleaning_eda.ipynb` top-to-bottom to regenerate the
    cleaned Parquet file consumed by later notebooks.

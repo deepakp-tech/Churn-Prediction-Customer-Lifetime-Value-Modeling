@@ -1,0 +1,132 @@
+# All dates, windows, paths and thresholds live here, never in code.
+# Paths are relative to this file.
+
+paths:
+  raw_xlsx: data/raw/online_retail_II.xlsx
+  cache_dir: data/cache
+  clean_dir: data/clean
+  reports_dir: reports
+  data_quality_doc: docs/DATA_QUALITY.md
+  experiment_doc: docs/EXPERIMENT.md
+  model: artifacts/churn_model.joblib
+  sql_dir: sql
+  sql_reports: reports/sql
+  sql_readme: sql/README.md
+  tableau_dir: exports/tableau   # rebuilt by the pipeline, gitignored (*.joblib)
+
+raw:
+  # Order matters: the second sheet's first days overlap the end of the first.
+  sheets: ["Year 2009-2010", "Year 2010-2011"]
+
+cleaning:
+  # A product code is 5 digits plus optional letters (e.g. 85123A).
+  product_code_pattern: '^\d{5}[A-Za-z]*$'
+  # Real products whose codes do not match the pattern.
+  extra_product_codes: [SP1002]
+  # Codes that are not products. Any other code that does not match the pattern
+  # stops the pipeline, so this list cannot silently become incomplete.
+  non_product_codes:
+    - POST           # postage
+    - DOT            # dotcom postage
+    - C2             # carriage
+    - C3             # carriage
+    - M              # manual entry (charges, refunds, corrections)
+    - D              # discount
+    - S              # samples
+    - B              # adjust bad debt
+    - BANK CHARGES
+    - AMAZONFEE
+    - CRUK           # charity commission
+    - ADJUST
+    - ADJUST2
+    - TEST001
+    - TEST002
+    - PADS           # free add-on at £0.001 per line, not a sale
+
+  # A large purchase line refunded soon after by the same customer is a confirmed error.
+  confirmed_error:
+    min_line_value: 1000      # £, purchase line value
+    window_minutes: 60
+
+  # Credits under this code and at least this size are listed for manual review.
+  credit_review:
+    code: M
+    min_value: 1000           # £
+
+  # A purchase line with at least this many units is flagged as bulk (about the 99.9th percentile).
+  bulk_line_min_quantity: 500
+
+features:
+  lookback_days: 180        # features are measured inside [as_of - 180 days, as_of)
+  recent_days: 90           # "last 90" vs "previous 90" days inside the lookback window
+  horizon_days: 90          # label window [as_of, as_of + 90 days)
+  home_country: United Kingdom
+
+# First match wins, in this order. Recency in days, orders = purchase invoices in the window.
+segments:
+  champion_max_recency: 30
+  champion_min_orders: 4
+  champion_spend_quantile: 0.75   # top 25% net spend at that cutoff
+  active_max_recency: 60
+  loyal_min_orders: 3             # also the "Slowing regulars" threshold
+  developing_orders: 2
+
+churn:
+  # Monthly cutoffs on the 1st, inclusive.
+  train_cutoffs: {start: "2010-06-01", end: "2010-12-01"}
+  validation_cutoffs: {start: "2011-03-01", end: "2011-06-01"}
+  test_cutoff: "2011-09-01"       # used once, after the model choice is final
+  boost_margin: 0.01              # boosting must beat logistic regression PR-AUC by this much
+  random_state: 42
+  hgb_settings:
+    - {learning_rate: 0.05, max_depth: 3, max_iter: 200, min_samples_leaf: 50}
+    - {learning_rate: 0.1, max_leaf_nodes: 15, max_iter: 100, min_samples_leaf: 100}
+    - {learning_rate: 0.03, max_leaf_nodes: 31, max_iter: 300, min_samples_leaf: 200}
+  bootstrap: {n: 1000, seed: 42, level: 0.95}
+  calibration_bins: 10
+  importance_repeats: 5
+
+# Label check (training and validation cutoffs only; reporting, not modelling).
+label_check:
+  windows: [60, 90, 120, 180]
+  later_days: 180           # did "churned" customers buy in days 91-180?
+
+# 90-day value (not lifetime value).
+value:
+  cap_quantile: 0.99        # MAE caps actual and predicted at the training 99th percentile
+  simpler_tolerance: 0.02   # prefer the simpler option if its MAE is within 2% of the best
+  deciles: 10
+
+targeting:
+  capacity: 300             # customers the retailer can contact per month
+  curve: {start: 50, stop: 1000, step: 50}
+  random_seed: 42
+
+experiment:
+  group_size: 150           # 150 contacted vs 150 held out
+  alpha: 0.05
+  power: 0.80
+
+# XGBoost challenger to logistic regression (same features, training cutoffs, no class weights).
+xgboost:
+  tune_cutoffs: ["2011-03-01", "2011-04-01"]     # random search is scored here
+  compare_cutoffs: ["2011-05-01", "2011-06-01"]  # XGBoost vs logistic regression here
+  n_settings: 30
+  seed: 42
+  margin: 0.01            # XGBoost is used only if it wins by this much PR-AUC
+  space:
+    max_depth: [2, 5]
+    learning_rate: [0.01, 0.1]     # log scale
+    n_estimators: [100, 500]
+    min_child_weight: [5, 50]
+    subsample: [0.6, 1.0]
+    colsample_bytree: [0.6, 1.0]
+    reg_lambda: [1, 20]            # log scale
+
+# K-Means on log-scaled recency, orders and spend. Supporting analysis only.
+kmeans:
+  k_values: [3, 4, 5, 6, 7]
+  seed: 42
+  stability_seeds: 20
+  min_stability: 0.90     # mean pairwise adjusted Rand index across seeds
+  silhouette_sample: 10000

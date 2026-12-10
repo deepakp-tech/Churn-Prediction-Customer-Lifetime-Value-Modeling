@@ -1,0 +1,22 @@
+check,stage,group,window_days,rows,rate
+"churned at 90d, bought in days 91-180",train,All churned,90,9936,0.280495
+"churned at 90d, bought in days 91-180",train,Single-order,90,6046,0.215184
+"churned at 90d, bought in days 91-180",train,Repeat,90,3890,0.382005
+churn rate by window,train,All,60,20584,0.570346
+churn rate by window,train,All,90,20584,0.482705
+churn rate by window,train,All,120,20584,0.420715
+churn rate by window,train,All,180,20584,0.347309
+"churned at 90d, bought in days 91-180",validation,All churned,90,6692,0.266886
+"churned at 90d, bought in days 91-180",validation,Single-order,90,4207,0.211314
+"churned at 90d, bought in days 91-180",validation,Repeat,90,2485,0.360966
+churn rate by window,validation,All,60,12338,0.625790
+churn rate by window,validation,All,90,12338,0.542389
+churn rate by window,validation,All,120,12338,0.484438
+churn rate by window,validation,All,180,12338,0.397633
+"churned at 90d, bought in days 91-180",train + validation,All churned,90,16628,0.275018
+"churned at 90d, bought in days 91-180",train + validation,Single-order,90,10253,0.213596
+"churned at 90d, bought in days 91-180",train + validation,Repeat,90,6375,0.373804
+churn rate by window,train + validation,All,60,32922,0.591124
+churn rate by window,train + validation,All,90,32922,0.505073
+churn rate by window,train + validation,All,120,32922,0.444596
+churn rate by window,train + validation,All,180,32922,0.366169

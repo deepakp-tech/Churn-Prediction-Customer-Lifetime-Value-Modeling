@@ -1,0 +1,73 @@
+stage,as_of,segment,customers,churn_rate
+train,2010-06-01,Champions,302,0.112583
+train,2010-06-01,Developing,377,0.461538
+train,2010-06-01,Dormant,974,0.671458
+train,2010-06-01,Loyal,406,0.258621
+train,2010-06-01,Recent one-time,447,0.671141
+train,2010-06-01,Slowing regulars,146,0.397260
+train,2010-07-01,Champions,326,0.076687
+train,2010-07-01,Developing,363,0.465565
+train,2010-07-01,Dormant,991,0.658930
+train,2010-07-01,Loyal,451,0.263858
+train,2010-07-01,Recent one-time,492,0.662602
+train,2010-07-01,Slowing regulars,114,0.447368
+train,2010-08-01,Champions,334,0.068862
+train,2010-08-01,Developing,329,0.395137
+train,2010-08-01,Dormant,1131,0.578249
+train,2010-08-01,Loyal,467,0.229122
+train,2010-08-01,Recent one-time,420,0.592857
+train,2010-08-01,Slowing regulars,132,0.348485
+train,2010-09-01,Champions,329,0.097264
+train,2010-09-01,Developing,340,0.355882
+train,2010-09-01,Dormant,1212,0.504125
+train,2010-09-01,Loyal,434,0.184332
+train,2010-09-01,Recent one-time,337,0.531157
+train,2010-09-01,Slowing regulars,170,0.288235
+train,2010-10-01,Champions,351,0.105413
+train,2010-10-01,Developing,341,0.466276
+train,2010-10-01,Dormant,1085,0.528111
+train,2010-10-01,Loyal,510,0.250980
+train,2010-10-01,Recent one-time,473,0.570825
+train,2010-10-01,Slowing regulars,139,0.374101
+train,2010-11-01,Champions,403,0.129032
+train,2010-11-01,Developing,490,0.516327
+train,2010-11-01,Dormant,912,0.656798
+train,2010-11-01,Loyal,544,0.325368
+train,2010-11-01,Recent one-time,717,0.662483
+train,2010-11-01,Slowing regulars,130,0.492308
+train,2010-12-01,Champions,488,0.188525
+train,2010-12-01,Developing,527,0.658444
+train,2010-12-01,Dormant,907,0.791621
+train,2010-12-01,Loyal,614,0.467427
+train,2010-12-01,Recent one-time,793,0.778058
+train,2010-12-01,Slowing regulars,136,0.639706
+validation,2011-03-01,Champions,324,0.089506
+validation,2011-03-01,Developing,218,0.522936
+validation,2011-03-01,Dormant,1727,0.739433
+validation,2011-03-01,Loyal,435,0.321839
+validation,2011-03-01,Recent one-time,258,0.701550
+validation,2011-03-01,Slowing regulars,375,0.485333
+validation,2011-04-01,Champions,359,0.103064
+validation,2011-04-01,Developing,297,0.515152
+validation,2011-04-01,Dormant,1519,0.735352
+validation,2011-04-01,Loyal,384,0.320312
+validation,2011-04-01,Recent one-time,421,0.629454
+validation,2011-04-01,Slowing regulars,318,0.487421
+validation,2011-05-01,Champions,317,0.085174
+validation,2011-05-01,Developing,305,0.439344
+validation,2011-05-01,Dormant,1336,0.685629
+validation,2011-05-01,Loyal,419,0.272076
+validation,2011-05-01,Recent one-time,459,0.636166
+validation,2011-05-01,Slowing regulars,210,0.509524
+validation,2011-06-01,Champions,327,0.076453
+validation,2011-06-01,Developing,365,0.435616
+validation,2011-06-01,Dormant,1032,0.674419
+validation,2011-06-01,Loyal,357,0.271709
+validation,2011-06-01,Recent one-time,467,0.653105
+validation,2011-06-01,Slowing regulars,109,0.431193
+test,2011-09-01,Champions,326,0.049080
+test,2011-09-01,Developing,340,0.361765
+test,2011-09-01,Dormant,1147,0.545772
+test,2011-09-01,Loyal,436,0.192661
+test,2011-09-01,Recent one-time,378,0.534392
+test,2011-09-01,Slowing regulars,141,0.262411

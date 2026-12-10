@@ -1,0 +1,21 @@
+{
+  "cap_pounds": 6755.5194999999385,
+  "name": "90-day value (not lifetime value)",
+  "selection": {
+    "baseline_chosen": true,
+    "chosen": "Baseline: last 90 days spend",
+    "order_simplest_first": [
+      "Baseline: last 90 days spend",
+      "Baseline: 180-day spend / 2",
+      "Ridge on log spend x (1 - churn)",
+      "Boosting (Poisson) x (1 - churn)"
+    ],
+    "rule": "lowest capped validation MAE; simplest option within 2% of the best is preferred",
+    "validation_mae_capped": {
+      "Baseline: 180-day spend / 2": 349.00419476414305,
+      "Baseline: last 90 days spend": 307.1430471713403,
+      "Boosting (Poisson) x (1 - churn)": 335.6783387293754,
+      "Ridge on log spend x (1 - churn)": 338.57071883194357
+    }
+  }
+}

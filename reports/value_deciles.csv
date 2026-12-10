@@ -1,0 +1,21 @@
+decile,predicted,actual,customers
+1,0.000000,313.189819,All customers
+2,0.000000,319.247220,All customers
+3,0.000000,248.166426,All customers
+4,85.879312,351.379167,All customers
+5,187.409278,233.171661,All customers
+6,288.814007,390.800181,All customers
+7,398.002065,457.297029,All customers
+8,586.865162,710.462635,All customers
+9,917.340217,960.849856,All customers
+10,3880.914404,4471.378809,All customers
+1,0.000000,309.426985,Excluding bulk buyers
+2,0.000000,333.840738,Excluding bulk buyers
+3,0.000000,243.378303,Excluding bulk buyers
+4,80.575424,352.271624,Excluding bulk buyers
+5,182.033321,239.819188,Excluding bulk buyers
+6,282.061697,382.104760,Excluding bulk buyers
+7,386.556052,440.145129,Excluding bulk buyers
+8,566.132915,698.078266,Excluding bulk buyers
+9,872.078450,929.829668,Excluding bulk buyers
+10,2869.118015,3254.550257,Excluding bulk buyers

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retention"
+version = "0.1.0"
+description = "Which customers put the most revenue at risk if they leave?"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1",
+    "numpy>=2.5",
+    "pyarrow>=26",
+    "openpyxl>=3.1",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.10",
+    "matplotlib>=3.11",
+    "joblib>=1.5",
+    "scipy>=1.14",
+    "xgboost>=3.4",
+    "shap>=0.54",
+    "duckdb>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2", "ruff>=0.17"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Legacy code, replaced in Phase 7. Linting it now would mean editing code we are about to delete.
+extend-exclude = ["app.py", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

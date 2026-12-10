@@ -1,0 +1,8 @@
+{
+  "alpha": 0.05,
+  "control_purchase_rate": 0.69,
+  "group_size": 150,
+  "list_size": 300,
+  "minimum_detectable_effect": 0.13783095707071832,
+  "power": 0.8
+}

@@ -1,0 +1,11 @@
+{
+  "fact_sales_net_revenue": 16372961.329999998,
+  "match": true,
+  "pipeline_net_revenue": 16372961.33,
+  "rows": {
+    "dim_customer": 5875,
+    "dim_date": 739,
+    "dim_product": 4633,
+    "fact_sales": 805811
+  }
+}

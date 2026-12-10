@@ -1,0 +1,9 @@
+model,customers,rows,mae_capped,total_predicted,total_actual
+Baseline: last 90 days spend,All customers,12338,307.143047,6013901.470000,5777766.550000
+Baseline: last 90 days spend,Excluding bulk buyers,12114,296.179117,4604793.830000,4204222.380000
+Baseline: 180-day spend / 2,All customers,12338,349.004195,7530061.985000,5777766.550000
+Baseline: 180-day spend / 2,Excluding bulk buyers,12114,334.809759,5909004.875000,4204222.380000
+Ridge on log spend x (1 - churn),All customers,12338,338.570719,6539845.778398,5777766.550000
+Ridge on log spend x (1 - churn),Excluding bulk buyers,12114,327.164622,5601406.456818,4204222.380000
+Boosting (Poisson) x (1 - churn),All customers,12338,335.678339,7523299.523886,5777766.550000
+Boosting (Poisson) x (1 - churn),Excluding bulk buyers,12114,321.650753,5561867.741988,4204222.380000

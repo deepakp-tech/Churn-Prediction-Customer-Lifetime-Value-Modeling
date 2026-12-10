@@ -27,3 +27,15 @@ env/
 .DS_Store
 .vscode/
 .idea/
+# Pipeline outputs that are rebuilt from data/raw (Phase 1)
+data/clean/
+data/cache/
+.pytest_cache/
+.ruff_cache/
+
+# Reports are pipeline outputs that README numbers come from: keep them in git
+!reports/*.csv
+
+# SQL results are kept; Tableau exports are rebuilt by sql/run_queries.py
+!reports/sql/*.csv
+exports/

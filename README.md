@@ -52,14 +52,19 @@ The result is packaged into a 3-tab Streamlit dashboard usable by a non-technica
  
 ```
 churn-prediction-customer-lifetime-value-modeling/
-├── notebooks/
-│   ├── 01_data_cleaning_eda.ipynb        # Phase 1
-│   ├── 02_rfm_segmentation.ipynb         # Phase 2
-│   ├── 03_churn_prediction.ipynb         # Phase 3
-│   └── 04_ltv_modeling.ipynb             # Phase 4
+├── config.yaml                           # paths, dates and thresholds for the rebuilt pipeline
+├── src/retention/                        # rebuilt pipeline (python -m retention.pipeline)
+├── tests/
+├── reports/                              # tables written by the pipeline
+├── notebooks/archive/                    # the original four notebooks
+│   ├── 01_data_cleaning_eda.ipynb
+│   ├── 02_rfm_segmentation.ipynb
+│   ├── 03_churn_prediction.ipynb
+│   └── 04_ltv_modeling.ipynb
 ├── data/
-│   ├── raw/                              # original Kaggle download (gitignored)
-│   └── processed/                        # cleaned/derived outputs consumed by app.py
+│   ├── raw/                              # original download (gitignored)
+│   ├── clean/                            # rebuilt pipeline output (gitignored)
+│   └── processed/                        # outputs of the original notebooks, used by app.py
 ├── models/                               # trained model artifacts (.pkl)
 ├── assets/                               # dashboard screenshots for this README
 ├── app.py                                # Phase 5 — Streamlit dashboard
@@ -119,9 +124,14 @@ pytest -q
  
 # Run the dashboard locally
 streamlit run app.py
+
+# Rebuilt data pipeline (needs data/raw/online_retail_II.xlsx)
+pip install -r requirements-dev.txt
+pip install -e .
+python -m retention.pipeline     # writes data/clean/, reports/ and docs/DATA_QUALITY.md
 ```
  
-The notebooks in `notebooks/` should be run in order (01 → 04) if regenerating the processed data/model artifacts from scratch; otherwise, the pre-computed files in `data/processed/` and `models/` are sufficient to run the dashboard directly. The notebooks also need `lifetimes` and `seaborn`, which are no longer in `requirements.txt` because the dashboard does not use them.
+The archived notebooks in `notebooks/archive/` should be run in order (01 → 04) if regenerating the processed data/model artifacts from scratch; otherwise, the pre-computed files in `data/processed/` and `models/` are sufficient to run the dashboard directly. The notebooks also need `lifetimes` and `seaborn`, which are no longer in `requirements.txt` because the dashboard does not use them.
  
 ## Limitations
  

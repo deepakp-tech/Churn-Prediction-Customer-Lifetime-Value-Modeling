@@ -1,0 +1,7 @@
+strategy,contacts_per_cutoff,revenue_at_risk_covered,low,high,covered_pounds_per_cutoff,share_of_contacted_who_churned
+Churn probability x 180-day spend,300,0.319186,0.275811,0.357706,314374.622500,0.424167
+Biggest spenders (180 days),300,0.226505,0.179754,0.270992,223090.327500,0.164167
+Model: churn probability x spend if they buy,300,0.172314,0.148419,0.196656,169715.962500,0.404167
+Longest inactive,300,0.092758,0.081875,0.104521,91359.277500,0.753333
+Random,300,0.092660,0.081690,0.104001,91263.092500,0.565000
+Churn probability only,300,0.028941,0.025871,0.032559,28504.592500,0.783333

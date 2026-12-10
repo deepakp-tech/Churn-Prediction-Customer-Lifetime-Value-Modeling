@@ -1,0 +1,13 @@
+stock_code,description,rows,customers,revenue
+POST,POSTAGE,1983,496,110338.51
+M,Manual,1095,581,-146355.48
+C2,CARRIAGE,254,45,12271.0
+D,Discount,170,55,-12785.34
+ADJUST,Adjustment by john on 26/01/2010 16,61,53,2038.12
+BANK CHARGES,Bank Charges,37,22,330.0
+PADS,PADS TO MATCH ALL CUSHIONS,19,16,-36.58
+CRUK,CRUK Commission,16,1,-7933.43
+DOT,DOTCOM POSTAGE,16,1,11906.36
+TEST001,This is a test product.,15,5,202.5
+ADJUST2,Adjustment by Peter on Jun 25 2010,3,3,731.05
+TEST002,This is a test product.,1,1,1.0

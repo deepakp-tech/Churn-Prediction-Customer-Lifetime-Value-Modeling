@@ -1,0 +1,5 @@
+model,customers,rows,mae_capped,total_predicted,total_actual
+Baseline: last 90 days spend,All customers,2768,443.485736,1757143.290000,2341487.480000
+Baseline: last 90 days spend,Excluding bulk buyers,2712,436.959377,1422517.760000,1950277.550000
+Baseline: 180-day spend / 2,All customers,2768,409.608137,1680385.500000,2341487.480000
+Baseline: 180-day spend / 2,Excluding bulk buyers,2712,402.444586,1379452.275000,1950277.550000

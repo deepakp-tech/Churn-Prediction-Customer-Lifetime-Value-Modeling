@@ -1,0 +1,121 @@
+strategy,contacts,coverage
+Model: churn probability x spend if they buy,50,0.053241
+Model: churn probability x spend if they buy,100,0.116644
+Model: churn probability x spend if they buy,150,0.151236
+Model: churn probability x spend if they buy,200,0.182094
+Model: churn probability x spend if they buy,250,0.214988
+Model: churn probability x spend if they buy,300,0.246133
+Model: churn probability x spend if they buy,350,0.270323
+Model: churn probability x spend if they buy,400,0.287430
+Model: churn probability x spend if they buy,450,0.312488
+Model: churn probability x spend if they buy,500,0.340755
+Model: churn probability x spend if they buy,550,0.351864
+Model: churn probability x spend if they buy,600,0.372190
+Model: churn probability x spend if they buy,650,0.385376
+Model: churn probability x spend if they buy,700,0.396046
+Model: churn probability x spend if they buy,750,0.412401
+Model: churn probability x spend if they buy,800,0.423244
+Model: churn probability x spend if they buy,850,0.441681
+Model: churn probability x spend if they buy,900,0.451158
+Model: churn probability x spend if they buy,950,0.470954
+Model: churn probability x spend if they buy,1000,0.478545
+Random,50,0.013335
+Random,100,0.025070
+Random,150,0.042945
+Random,200,0.066527
+Random,250,0.082415
+Random,300,0.095979
+Random,350,0.110845
+Random,400,0.127579
+Random,450,0.150038
+Random,500,0.172492
+Random,550,0.186992
+Random,600,0.212978
+Random,650,0.221338
+Random,700,0.237118
+Random,750,0.256694
+Random,800,0.278132
+Random,850,0.292393
+Random,900,0.323004
+Random,950,0.334701
+Random,1000,0.341317
+Longest inactive,50,0.014678
+Longest inactive,100,0.038056
+Longest inactive,150,0.054970
+Longest inactive,200,0.075104
+Longest inactive,250,0.087641
+Longest inactive,300,0.102963
+Longest inactive,350,0.116566
+Longest inactive,400,0.143173
+Longest inactive,450,0.163206
+Longest inactive,500,0.181479
+Longest inactive,550,0.199544
+Longest inactive,600,0.222728
+Longest inactive,650,0.258242
+Longest inactive,700,0.272553
+Longest inactive,750,0.285160
+Longest inactive,800,0.308752
+Longest inactive,850,0.330875
+Longest inactive,900,0.344451
+Longest inactive,950,0.356954
+Longest inactive,1000,0.367393
+Biggest spenders (180 days),50,0.035939
+Biggest spenders (180 days),100,0.054951
+Biggest spenders (180 days),150,0.113970
+Biggest spenders (180 days),200,0.140840
+Biggest spenders (180 days),250,0.158430
+Biggest spenders (180 days),300,0.190099
+Biggest spenders (180 days),350,0.204815
+Biggest spenders (180 days),400,0.237182
+Biggest spenders (180 days),450,0.249153
+Biggest spenders (180 days),500,0.276831
+Biggest spenders (180 days),550,0.305369
+Biggest spenders (180 days),600,0.331969
+Biggest spenders (180 days),650,0.351929
+Biggest spenders (180 days),700,0.372596
+Biggest spenders (180 days),750,0.406978
+Biggest spenders (180 days),800,0.428509
+Biggest spenders (180 days),850,0.457222
+Biggest spenders (180 days),900,0.476435
+Biggest spenders (180 days),950,0.492984
+Biggest spenders (180 days),1000,0.517030
+Churn probability only,50,0.006574
+Churn probability only,100,0.011672
+Churn probability only,150,0.020122
+Churn probability only,200,0.031201
+Churn probability only,250,0.041812
+Churn probability only,300,0.050224
+Churn probability only,350,0.058613
+Churn probability only,400,0.068599
+Churn probability only,450,0.080678
+Churn probability only,500,0.094587
+Churn probability only,550,0.108596
+Churn probability only,600,0.125290
+Churn probability only,650,0.137549
+Churn probability only,700,0.154117
+Churn probability only,750,0.164178
+Churn probability only,800,0.177914
+Churn probability only,850,0.191251
+Churn probability only,900,0.209205
+Churn probability only,950,0.226594
+Churn probability only,1000,0.245992
+Churn probability x 180-day spend,50,0.079189
+Churn probability x 180-day spend,100,0.183126
+Churn probability x 180-day spend,150,0.214829
+Churn probability x 180-day spend,200,0.247892
+Churn probability x 180-day spend,250,0.283691
+Churn probability x 180-day spend,300,0.315634
+Churn probability x 180-day spend,350,0.328200
+Churn probability x 180-day spend,400,0.364710
+Churn probability x 180-day spend,450,0.382050
+Churn probability x 180-day spend,500,0.402750
+Churn probability x 180-day spend,550,0.431028
+Churn probability x 180-day spend,600,0.455609
+Churn probability x 180-day spend,650,0.486303
+Churn probability x 180-day spend,700,0.514408
+Churn probability x 180-day spend,750,0.524939
+Churn probability x 180-day spend,800,0.538687
+Churn probability x 180-day spend,850,0.553849
+Churn probability x 180-day spend,900,0.570540
+Churn probability x 180-day spend,950,0.590927
+Churn probability x 180-day spend,1000,0.610137

@@ -1,0 +1,19 @@
+stage,segment,rows,churn_rate
+train,Champions,2533,0.116463
+train,Developing,2767,0.488977
+train,Dormant,7212,0.618691
+train,Loyal,3426,0.292761
+train,Recent one-time,3679,0.656700
+train,Slowing regulars,967,0.420889
+validation,Champions,1327,0.088922
+validation,Developing,1185,0.472574
+validation,Dormant,5614,0.713573
+validation,Loyal,1595,0.297179
+validation,Recent one-time,1605,0.649844
+validation,Slowing regulars,1012,0.485178
+test,Champions,326,0.049080
+test,Developing,340,0.361765
+test,Dormant,1147,0.545772
+test,Loyal,436,0.192661
+test,Recent one-time,378,0.534392
+test,Slowing regulars,141,0.262411

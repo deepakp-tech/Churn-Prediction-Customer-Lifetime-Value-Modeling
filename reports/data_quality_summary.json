@@ -1,0 +1,66 @@
+{
+  "bulk_lines": {
+    "customers": 136,
+    "lines": 990,
+    "min_quantity": 500
+  },
+  "confirmed_error_pairs": 10,
+  "customers_removed_completely": 67,
+  "exact_duplicates_kept": {
+    "customers": 1593,
+    "extra_copies": 11665,
+    "invoices": 4311,
+    "revenue": 53302.04
+  },
+  "final": {
+    "customers": 5875,
+    "first_date": "2009-12-01 07:45:00",
+    "invoices": 43866,
+    "last_date": "2011-12-09 12:50:00",
+    "net_revenue": 16372961.33,
+    "rows": 805811
+  },
+  "overlap_revenue_removed": 377488.45,
+  "overlap_rows_removed": 22523,
+  "returns": {
+    "customers": 2441,
+    "lines": 17632,
+    "revenue": -454897.6
+  },
+  "returns_with_no_matching_purchase": {
+    "customers": 549,
+    "lines": 1532,
+    "revenue": -29710.9
+  },
+  "sheets": [
+    {
+      "customers": 4383,
+      "first_date": "2009-12-01 07:45:00",
+      "last_date": "2010-12-09 20:01:00",
+      "net_revenue": 9539484.63,
+      "rows": 525461,
+      "sheet": "Year 2009-2010"
+    },
+    {
+      "customers": 4372,
+      "first_date": "2010-12-01 08:26:00",
+      "last_date": "2011-12-09 12:50:00",
+      "net_revenue": 9747765.93,
+      "rows": 541910,
+      "sheet": "Year 2010-2011"
+    }
+  ],
+  "sign_checks_clean": {
+    "c_invoice_positive_quantity": 0,
+    "negative_quantity_not_c_invoice": 0
+  },
+  "sign_checks_raw": {
+    "c_invoice_positive_quantity": 1,
+    "negative_quantity_not_c_invoice": 3457
+  },
+  "stock_code_case": {
+    "converted: descriptions match": 171,
+    "kept: no description to compare": 2,
+    "kept: no upper-case twin": 10
+  }
+}

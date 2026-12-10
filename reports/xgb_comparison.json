@@ -1,0 +1,62 @@
+{
+  "best_setting": {
+    "colsample_bytree": 0.9147697510008553,
+    "learning_rate": 0.013795977697227057,
+    "max_depth": 2,
+    "min_child_weight": 13.995869111379875,
+    "n_estimators": 373,
+    "reg_lambda": 7.328091899712079,
+    "subsample": 0.6029449079004022
+  },
+  "challenger_only": true,
+  "chosen": "Logistic regression",
+  "comparison_cutoffs": [
+    "2011-05-01",
+    "2011-06-01"
+  ],
+  "comparison_pr_auc_difference_xgb_minus_logistic": {
+    "high": 0.017085465803052584,
+    "low": -1.576984578929925e-05,
+    "value": 0.008904060609681186
+  },
+  "rule": "use XGBoost only if it beats Logistic regression on comparison-cutoff PR-AUC by 0.01 or more",
+  "second_look_at_the_test_period": {
+    "XGBoost": {
+      "actual_churn": {
+        "high": 0.4122200144508671,
+        "low": 0.3757135115606936,
+        "value": 0.3930635838150289
+      },
+      "brier": {
+        "high": 0.2147173790154933,
+        "low": 0.20300303787120502,
+        "value": 0.20876753330230713
+      },
+      "mean_predicted": {
+        "high": 0.4999528260661001,
+        "low": 0.4851295564755679,
+        "value": 0.4921613037586212
+      },
+      "pr_auc": {
+        "high": 0.6266242752080738,
+        "low": 0.5620906753372414,
+        "value": 0.5937910181639484
+      },
+      "roc_auc": {
+        "high": 0.7558449519358388,
+        "low": 0.7190043885427723,
+        "value": 0.73824131214986
+      }
+    },
+    "XGBoost minus Logistic regression": {
+      "high": 0.012075196281600548,
+      "low": -0.015317247476000122,
+      "value": -0.001959554453577983
+    }
+  },
+  "second_look_note": "scored after the choice was fixed; reporting only",
+  "tuning_cutoffs": [
+    "2011-03-01",
+    "2011-04-01"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "k": 4,
+  "names": [
+    "Cooling, few orders, below-average spend",
+    "Lapsed, one-off, below-average spend",
+    "Recent, few orders, below-average spend",
+    "Recent, frequent, high-spend"
+  ],
+  "rule": "highest silhouette among k with mean pairwise ARI >= 0.9 over 20 seeds",
+  "training_averages": {
+    "Cooling, few orders, below-average spend": {
+      "net_spend": 1185.06,
+      "orders": 2.83,
+      "recency_days": 54.27
+    },
+    "Lapsed, one-off, below-average spend": {
+      "net_spend": 272.88,
+      "orders": 1.14,
+      "recency_days": 96.63
+    },
+    "Recent, few orders, below-average spend": {
+      "net_spend": 575.9,
+      "orders": 1.86,
+      "recency_days": 10.35
+    },
+    "Recent, frequent, high-spend": {
+      "net_spend": 5196.37,
+      "orders": 9.36,
+      "recency_days": 13.11
+    }
+  },
+  "use": "supporting analysis; the dashboard keeps the RFM rules"
+}

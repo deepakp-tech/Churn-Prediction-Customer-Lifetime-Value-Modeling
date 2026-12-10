@@ -1,0 +1,3 @@
+model,train_pr_auc,tune_pr_auc,compare_pr_auc
+Logistic regression,0.672849,0.754936,0.710163
+XGBoost,0.699713,0.763112,0.719068
